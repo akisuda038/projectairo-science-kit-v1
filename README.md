@@ -1,112 +1,30 @@
-# Lesson 02 — LED Patterns 🌈
+# Airo Science Kit v1
 
-**Difficulty:** ⭐ Beginner  
-**Time:** 25 minutes  
-**Grade:** 3–6  
-**Concepts:** Lists, for loops, timing, binary numbers
+Beginner electronics lessons and a circuit board design for [Project Airo](https://projectairo.com), the STEM nonprofit I co-founded. Students learn MicroPython by controlling lights, sound, buttons and sensors on a Seeed XIAO RP2040.
 
----
+## Lessons
 
-## What you'll build
+| # | Lesson | Students learn |
+|---|---|---|
+| 1 | [LED Blink](curriculum/lesson-01-led-blink.md) | Digital output, loops |
+| 2 | [LED Patterns](curriculum/lesson-02-led-patterns.md) | Lists, for loops, binary |
+| 3 | [Piano](curriculum/lesson-03-piano.md) | PWM, frequency, functions |
+| 5 | [Light Meter](curriculum/lesson-05-light-meter.md) | Analog input, voltage dividers |
+| 6 | [Thermometer](curriculum/lesson-06-thermometer.md) | Temperature sensing |
+| 7 | [Simon Says](curriculum/lesson-07-simon-says.md) | Building a full game |
 
-Control all 5 LEDs to create cool patterns — a running light, a bounce, and a binary counter.
+Lesson 4 (Reaction Game) is not posted yet.
 
----
+## Hardware
 
-## What you'll learn
+- 5 LEDs, a buzzer, 4 buttons, a light sensor and a temperature sensor
+- Estimated parts cost: about $8 per kit when making 100 or more
+- [Parts list](hardware/bom.csv) · [Connections](hardware/schematic-reference.txt) · [Board design notes](hardware/pcb-design-notes.md) · [Ordering the board](hardware/pcb-fabrication.md)
 
-- How to store multiple pins in a **list**
-- How to use a **for loop** to step through items
-- Introduction to **binary numbers** using LEDs
+## Status
 
----
+The lessons and the written board design are here. The KiCad and Gerber files that some pages mention are not posted yet.
 
-## Code — LED Chase
+## Contributing
 
-```python
-from machine import Pin
-import time
-
-# Store all 5 LED pins in a list
-leds = [Pin(i, Pin.OUT) for i in range(5)]
-
-# Chase pattern — one LED at a time
-while True:
-    for led in leds:
-        led.on()
-        time.sleep(0.1)
-        led.off()
-```
-
----
-
-## Code — Bounce (Knight Rider style)
-
-```python
-from machine import Pin
-import time
-
-leds = [Pin(i, Pin.OUT) for i in range(5)]
-
-while True:
-    # Go left to right
-    for led in leds:
-        led.on()
-        time.sleep(0.08)
-        led.off()
-    # Go right to left
-    for led in reversed(leds):
-        led.on()
-        time.sleep(0.08)
-        led.off()
-```
-
----
-
-## Code — Binary Counter (0 to 31)
-
-```python
-from machine import Pin
-import time
-
-leds = [Pin(i, Pin.OUT) for i in range(5)]
-
-while True:
-    for number in range(32):          # 0 to 31
-        for i in range(5):
-            # Check each bit of the number
-            leds[i].value((number >> i) & 1)
-        print(f"Number: {number:2d}  Binary: {number:05b}")
-        time.sleep(0.3)
-```
-
----
-
-## Try it yourself
-
-1. Make all LEDs flash together 3 times, then chase once
-2. Change the delay — how fast can you go before it looks like all LEDs are on?
-3. Can you make only the even-numbered LEDs (0, 2, 4) light up?
-
----
-
-## Key vocabulary
-
-| Word | Meaning |
-|---|---|
-| **List** | A collection of items stored together — `[item1, item2, item3]` |
-| **For loop** | Repeats once for each item in a list |
-| **Binary** | A number system using only 0 and 1 |
-| **Bit** | A single 0 or 1 — the smallest unit of digital information |
-
----
-
-## Extension challenges
-
-- 🌟 Make a "breathing" effect — fade using fast on/off switching
-- 🌟🌟 Create your own custom pattern
-- 🌟🌟🌟 Display the number of button presses in binary on the LEDs
-
----
-
-*Previous: [Lesson 01](lesson-01-led-blink.md) | Next: [Lesson 03 — Piano](lesson-03-piano.md)*
+See [CONTRIBUTING.md](CONTRIBUTING.md). Hardware, code and lessons each have their own license file.
